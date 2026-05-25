@@ -23,12 +23,21 @@ export default async function AppLayout({
     <div className="min-h-screen">
       <AppSidebar nombre={profile?.nombre} />
 
-      <div className="fixed top-4 right-4 lg:top-6 lg:right-6 z-50">
+      <div
+        className="fixed right-4 lg:right-6 z-50"
+        style={{ top: "max(1rem, env(safe-area-inset-top))" }}
+      >
         <UserMenu email={user.email ?? ""} nombre={profile?.nombre} />
       </div>
 
-      <main className="lg:pl-64 pb-24 lg:pb-8">
-        <div className="mx-auto max-w-6xl px-4 pt-6 lg:px-8 lg:pt-10">
+      <main
+        className="lg:pl-64 pb-24 lg:pb-8"
+        style={{ paddingBottom: "max(6rem, calc(6rem + env(safe-area-inset-bottom)))" }}
+      >
+        <div
+          className="mx-auto max-w-6xl px-4 lg:px-8 lg:pt-10"
+          style={{ paddingTop: "max(1.5rem, calc(1.5rem + env(safe-area-inset-top)))" }}
+        >
           {children}
         </div>
       </main>

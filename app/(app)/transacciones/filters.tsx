@@ -63,8 +63,8 @@ export function Filtros({ cuentas, categorias }: Props) {
         ) : null}
       </div>
 
-      {/* Fila 2: 5 filtros alineados — tipo, cuenta, categoria, desde, hasta */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+      {/* Fila 2: 3 selects */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
         <Select
           value={sp.get("tipo") ?? "__all"}
           onValueChange={(v) => setParam("tipo", v)}
@@ -112,23 +112,32 @@ export function Filtros({ cuentas, categorias }: Props) {
             ))}
           </SelectContent>
         </Select>
+      </div>
 
-        <Input
-          type="date"
-          aria-label="Desde"
-          placeholder="Desde"
-          defaultValue={sp.get("desde") ?? ""}
-          onChange={(e) => setParam("desde", e.target.value)}
-          disabled={pending}
-        />
-        <Input
-          type="date"
-          aria-label="Hasta"
-          placeholder="Hasta"
-          defaultValue={sp.get("hasta") ?? ""}
-          onChange={(e) => setParam("hasta", e.target.value)}
-          disabled={pending}
-        />
+      {/* Fila 3: rango de fechas con etiquetas inline */}
+      <div className="grid grid-cols-2 gap-2 sm:max-w-md">
+        <div className="relative">
+          <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-muted-foreground pointer-events-none">Desde</span>
+          <Input
+            type="date"
+            aria-label="Fecha desde"
+            defaultValue={sp.get("desde") ?? ""}
+            onChange={(e) => setParam("desde", e.target.value)}
+            disabled={pending}
+            className="pl-14"
+          />
+        </div>
+        <div className="relative">
+          <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-muted-foreground pointer-events-none">Hasta</span>
+          <Input
+            type="date"
+            aria-label="Fecha hasta"
+            defaultValue={sp.get("hasta") ?? ""}
+            onChange={(e) => setParam("hasta", e.target.value)}
+            disabled={pending}
+            className="pl-14"
+          />
+        </div>
       </div>
     </div>
   );

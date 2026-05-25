@@ -10,6 +10,7 @@ import { Camera, Database, FileImage } from "lucide-react";
 import { startOfMonth, format } from "date-fns";
 import { es } from "date-fns/locale";
 import { createClient } from "@/utils/supabase/server";
+import { PwaInstallCard } from "@/components/pwa-install-card";
 import { PerfilForm } from "./perfil-form";
 
 export const metadata = { title: "Configuracion — Finanzas" };
@@ -82,6 +83,8 @@ export default async function ConfiguracionPage() {
           </div>
         </CardContent>
       </Card>
+
+      <PwaInstallCard />
 
       <Card className="p-5">
         <CardHeader className="p-0 mb-3">
