@@ -38,7 +38,7 @@ export function RegistroForm() {
             id="nombre"
             name="nombre"
             type="text"
-            placeholder="Carlos"
+            placeholder="Tu nombre"
             autoComplete="given-name"
             required
             disabled={pending}

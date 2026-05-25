@@ -11,7 +11,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Finanzas — Carlos",
+  title: "Finanzas",
+  appleWebApp: { title: "Finanzas", capable: true, statusBarStyle: "black-translucent" },
   description: "Tus finanzas personales en un solo lugar",
   applicationName: "Finanzas",
 };
